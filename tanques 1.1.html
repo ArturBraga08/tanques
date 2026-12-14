@@ -306,7 +306,6 @@ function panel(G,K,level,X0,Y0,W,Hp,title,fl){
   };
   let o=defs;
   o+=tx([X0+W/2,Y0+30],title,`text-anchor="middle" font-size="19" font-weight="700" fill="${INK}"`);
-  o+=`<rect x="${(X0+W/2-28).toFixed(1)}" y="${Y0+40}" width="56" height="4" fill="${YEL}"/>`;
   // fundo do tanque
   if(G.cyl)o+=pg(back.map(p=>P(p[0],p[1],0)).concat(back.slice().reverse().map(p=>P(p[0],p[1],H))),'fill="#e6eaed" fill-opacity=".8"');
   else E.filter(e=>!e.front).forEach(e=>{o+=pg(quad(e,0,H),'fill="#e6eaed" fill-opacity=".8" stroke="#e6eaed" stroke-width=".6"')});
@@ -434,13 +433,9 @@ function rows(G,K){
 function build(){
   const G=geom(),K=calc(G),s=st;
   const views=s.view==='ambos'?[['vazio',K.hmin],['cheio',K.hmax]]:s.view==='cheio'?[['cheio',K.hmax]]:[['vazio',K.hmin]];
-  const RW=rows(G,K),NR=Math.ceil(RW.length/3),W=1600,TB=72,PH=700,TH=s.tab?52+NR*40:0,FT=72,HH=TB+PH+TH+FT;
+  const RW=rows(G,K),NR=Math.ceil(RW.length/3),W=1600,TB=6,PH=700,TH=s.tab?52+NR*40:0,FT=72,HH=TB+PH+TH+FT;
   let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" width="${W}" height="${HH}" font-family="Arial, Helvetica, sans-serif">`;
   o+=`<rect width="${W}" height="${HH}" fill="#ffffff"/>`;
-  o+=`<rect x="0" y="0" width="${W}" height="${TB}" fill="#ffffff"/><rect x="24" y="20" width="10" height="34" fill="${YEL}"/>`;
-  o+=`<text x="46" y="47" font-size="26" font-weight="700" fill="${INK}">${esc((s.tag?s.tag+' – ':'')+(s.desc||''))}</text>`;
-  o+=`<text x="${W-24}" y="46" text-anchor="end" font-size="16" fill="#5b6469">Perspectiva isométrica – sem escala – cotas em metros</text>`;
-  o+=`<line x1="24" y1="${TB}" x2="${W-24}" y2="${TB}" stroke="${INK}" stroke-width="1.5"/>`;
   const pw=W/views.length;
   views.forEach(([k,lv],i)=>{
     const t=(k==='vazio'?'NÍVEL MÍNIMO':'NÍVEL MÁXIMO')+' – '+n2(lv)+' m  |  V = '+n2(k==='vazio'?K.Vmin:K.Vmin+K.Vu)+' m³';
